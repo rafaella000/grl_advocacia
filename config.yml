@@ -1,0 +1,41 @@
+
+backend:
+  name: github
+  repo: rafaella000/grl_advocacia
+  branch: main
+
+media_folder: ""
+public_folder: ""
+
+collections:
+  - name: site
+    label: Conteúdo do site
+    files:
+      - name: principal
+        label: Página principal
+        file: content/site.yml
+        fields:
+          - label: Nome
+            name: nome
+            widget: string
+          - label: Apresentação
+            name: apresentacao
+            widget: text
+          - label: Foto profissional
+            name: foto
+            widget: image
+          - label: Áreas de atuação
+            name: atuacao
+            widget: text
+          - label: Formação
+            name: formacao
+            widget: text
+          - label: WhatsApp
+            name: whatsapp
+            widget: string
+          - label: E-mail
+            name: email
+            widget: string
+          - label: OAB
+            name: oab
+            widget: string
