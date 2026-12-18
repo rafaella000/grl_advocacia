@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gislayne Rafaella Oliveira Lima — Advocacia. Atuação jurídica pautada pela ética, responsabilidade e atenção individualizada.">
+  <meta name="theme-color" content="#211b18">
+  <title>GRL Advocacia | Gislayne Rafaella Lima</title>
+  <style>
+    :root {
+      --espresso: #211b18;
+      --espresso-2: #2c231f;
+      --ivory: #f4efe8;
+      --paper: #ebe3d9;
+      --gold: #b99a70;
+      --gold-light: #d3b994;
+      --ink: #302722;
+      --muted: #8e8176;
+      --line: rgba(185,154,112,.42);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ivory); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      min-height: 88px; padding: 18px clamp(22px, 6vw, 88px);
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--espresso); color: var(--ivory);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 15px; }
+    .monogram { color: var(--gold-light); font: 38px/1 var(--serif); letter-spacing: .08em; }
+    .brand-caption { color: #e7ddd1; font-size: 9px; letter-spacing: .28em; text-transform: uppercase; }
+    nav { display: flex; gap: clamp(16px, 3vw, 38px); align-items: center; }
+    nav a { color: #e4d9cd; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    nav a:hover { color: var(--gold-light); }
+    .hero {
+      min-height: min(760px, calc(100svh - 88px));
+      background: var(--espresso); color: var(--ivory);
+      display: grid; grid-template-columns: .82fr 1.18fr;
+      overflow: hidden;
+    }
+    .hero-copy {
+      padding: clamp(48px, 8vw, 112px) 28px clamp(48px, 7vw, 96px) clamp(28px, 7vw, 104px);
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      position: relative; z-index: 1;
+    }
+    .eyebrow { color: var(--gold-light); font-size: 10px; letter-spacing: .28em; text-transform: uppercase; margin: 0 0 25px; }
+    h1 { font: clamp(42px, 5.1vw, 76px)/1.06 var(--serif); font-weight: 400; margin: 0; max-width: 660px; }
+    .hero-rule { width: 74px; height: 1px; background: var(--gold); margin: 30px 0 22px; }
+    .hero-copy p { color: #d4c9bd; font-size: 15px; line-height: 1.85; max-width: 390px; margin: 0; }
+    .hero-id { color: var(--gold-light); font-size: 10px; letter-spacing: .18em; margin-top: 30px; text-transform: uppercase; }
+    .hero-photo { min-height: 620px; position: relative; background: #2a211d; }
+    .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 56% 42%; }
+    .hero-photo:after { content:""; position:absolute; inset:0; background: linear-gradient(90deg, rgba(33,27,24,.22), transparent 28%), linear-gradient(0deg, rgba(33,27,24,.12), transparent 35%); pointer-events:none; }
+    .section { padding: clamp(70px, 9vw, 120px) clamp(26px, 9vw, 132px); }
+    .section-kicker { color: #927653; font-size: 10px; letter-spacing: .25em; text-transform: uppercase; margin: 0 0 20px; }
+    h2 { font: clamp(34px, 4vw, 54px)/1.13 var(--serif); font-weight: 400; margin: 0 0 24px; color: var(--ink); }
+    .intro { background: var(--ivory); display: grid; grid-template-columns: .7fr 1.3fr; gap: 9vw; align-items: start; }
+    .intro p, .text-block p { color: #655950; line-height: 1.9; font-size: 15px; margin: 0 0 16px; max-width: 680px; }
+    .signature { color: #8d7355; font: italic 20px var(--serif); margin-top: 28px; }
+    .practice { background: var(--paper); }
+    .practice-head { max-width: 650px; margin-bottom: 42px; }
+    .practice-note { color: #6f6258; line-height: 1.8; font-size: 14px; max-width: 650px; }
+    .practice-placeholder {
+      border-top: 1px solid rgba(91,70,53,.28); border-bottom: 1px solid rgba(91,70,53,.28);
+      padding: 27px 0; display: flex; justify-content: space-between; gap: 20px; align-items: center;
+      color: #514238; font: 25px var(--serif);
+    }
+    .practice-placeholder span:last-child { color: #987b59; font: 11px var(--sans); letter-spacing: .15em; text-transform: uppercase; }
+    .contact { background: var(--espresso-2); color: var(--ivory); display: grid; grid-template-columns: 1fr 1fr; gap: 7vw; align-items: center; }
+    .contact h2 { color: var(--ivory); }
+    .contact .section-kicker { color: var(--gold-light); }
+    .contact p { color: #d3c7bb; line-height: 1.8; font-size: 14px; }
+    .contact-card { border: 1px solid var(--line); padding: 30px; }
+    .contact-card .label { color: var(--gold-light); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 10px; }
+    .contact-card .value { color: #f1e8de; font: 20px var(--serif); margin-bottom: 25px; }
+    footer { background: #191411; color: #b9aa9a; padding: 28px clamp(24px, 6vw, 88px); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-size:10px; letter-spacing:.08em; }
+    footer strong { color: var(--gold-light); font-weight:400; }
+    @media (max-width: 800px) {
+      .topbar { min-height: 76px; }
+      nav { gap: 13px; }
+      nav a { font-size: 9px; letter-spacing: .07em; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 58px 28px 42px; }
+      .hero-photo { min-height: 520px; }
+      .intro, .contact { grid-template-columns: 1fr; gap: 30px; }
+    }
+    @media (max-width: 520px) {
+      .topbar { align-items:flex-start; flex-direction:column; gap:17px; }
+      nav { width:100%; justify-content:space-between; }
+      .hero-photo { min-height: 440px; }
+      .practice-placeholder { font-size:21px; }
+      footer { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="GRL Advocacia — início">
+      <span class="monogram">GRL</span>
+      <span class="brand-caption">Gislayne Rafaella Lima<br>Advocacia</span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#formacao">Formação</a>
+      <a href="#atuacao">Atuação</a>
+      <a href="#contato">Contato</a>
+      <a href="https://wa.me/5582981334183" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">Advocacia individual · OAB/AL 24.518</p>
+        <h1>Conhecimento jurídico. Compromisso em cada detalhe.</h1>
+        <div class="hero-rule"></div>
+        <p>Uma atuação pautada pela ética, responsabilidade e atenção individualizada a cada demanda.</p>
+        <div class="hero-id">Gislayne Rafaella Oliveira Lima</div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/gislayne-lima.webp" alt="Retrato profissional de Gislayne Rafaella Oliveira Lima">
+      </div>
+    </section>
+
+    <section class="section intro" id="sobre">
+      <div>
+        <p class="section-kicker">Sobre a advogada</p>
+        <h2>Uma advocacia próxima, responsável e comprometida.</h2>
+      </div>
+      <div class="text-block">
+        <p>Sou Gislayne Rafaella Oliveira Lima, advogada inscrita na OAB/AL sob o nº 24.518. Acredito em uma advocacia construída com ética, estudo contínuo, responsabilidade e respeito às particularidades de cada pessoa.</p>
+        <p>Este espaço apresenta minha atuação profissional e reúne informações para que você conheça minha trajetória e entre em contato.</p>
+        <div class="signature">Gislayne Rafaella Lima</div>
+      </div>
+    </section>
+
+    <section class="section intro" id="formacao" style="background:#e8dfd5">
+      <div>
+        <p class="section-kicker">Formação acadêmica</p>
+        <h2>Estudo contínuo e aperfeiçoamento profissional.</h2>
+      </div>
+      <div class="text-block">
+        <p><strong>Graduação:</strong> Bacharelado em Direito — Universidade Estadual de Alagoas (UNEAL).</p>
+        <p><strong>Pós-graduação:</strong> Processo do Trabalho e Processo Penal — em andamento.</p>
+        <p class="practice-note">As informações sobre instituição de ensino e datas poderão ser acrescentadas posteriormente.</p>
+      </div>
+    </section>
+
+    <section class="section practice" id="atuacao">
+      <div class="practice-head">
+        <p class="section-kicker">Atuação profissional</p>
+        <h2>Atuação jurídica em diferentes áreas do Direito.</h2>
+        <p class="practice-note">Atendimento e orientação jurídica nas áreas abaixo, com responsabilidade, ética e análise individualizada de cada demanda.</p>
+      </div>
+      <div class="practice-placeholder">
+        <span>Direito Criminal</span>
+        <span>Atuação</span>
+      </div>
+      <div class="practice-placeholder">
+        <span>Direito Civil</span>
+        <span>Atuação</span>
+      </div>
+      <div class="practice-placeholder">
+        <span>Direito do Trabalho</span>
+        <span>Atuação</span>
+      </div>
+    </section>
+
+    <section class="section contact" id="contato">
+      <div>
+        <p class="section-kicker">Contato</p>
+        <h2>Vamos conversar?</h2>
+        <p>Para informações sobre atendimento e canais profissionais, utilize os contatos que serão adicionados a esta página.</p>
+      </div>
+      <div class="contact-card">
+        <div class="label">Advogada</div>
+        <div class="value">Gislayne Rafaella Oliveira Lima</div>
+        <div class="label">Inscrição profissional</div>
+        <div class="value">OAB/AL 24.518</div>
+        <div class="label">WhatsApp profissional</div>
+        <div class="value"><a href="https://wa.me/5582981334183" target="_blank" rel="noopener">(82) 98133-4183 · Fale pelo WhatsApp</a></div>
+        <div class="label">E-mail profissional</div>
+        <div class="value"><a href="mailto:rafaella.limaadvocacia@gmail.com">rafaella.limaadvocacia@gmail.com</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span><strong>GRL</strong> · GISLAYNE RAFAELLA LIMA · ADVOCACIA</span>
+    <span>OAB/AL 24.518</span>
+  </footer>
+</body>
+</html>
