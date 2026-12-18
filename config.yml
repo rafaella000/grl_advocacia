@@ -4,8 +4,8 @@ backend:
   repo: rafaella000/grl_advocacia
   branch: main
 
-media_folder: ""
-public_folder: ""
+media_folder: "uploads"
+public_folder: "/uploads"
 
 collections:
   - name: site
