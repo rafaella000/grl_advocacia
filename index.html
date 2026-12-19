@@ -205,7 +205,7 @@
     const dados = jsyaml.load(texto);
 
     document.querySelector('.hero-id').textContent = dados.nome;
-    document.querySelector('.hero-copy p:last-child').textContent = dados.apresentacao;
+    document.querySelector('.hero-copy > p:not(.eyebrow)').textContent = dados.apresentacao;
     document.querySelector('.hero-photo img').src = '/' + dados.foto;
 
     document.querySelector('.signature').textContent = dados.nome;
