@@ -194,5 +194,43 @@
     <span><strong>GRL</strong> · GISLAYNE RAFAELLA LIMA · ADVOCACIA</span>
     <span>OAB/AL 24.518</span>
   </footer>
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<script>
+(async function () {
+  try {
+    const resposta = await fetch('/content/site.yml');
+    if (!resposta.ok) return;
+
+    const texto = await resposta.text();
+    const dados = jsyaml.load(texto);
+
+    document.querySelector('.hero-id').textContent = dados.nome;
+    document.querySelector('.hero-copy p:last-child').textContent = dados.apresentacao;
+    document.querySelector('.hero-photo img').src = '/' + dados.foto;
+
+    document.querySelector('.signature').textContent = dados.nome;
+
+    const formacao = document.querySelectorAll('#formacao .text-block p');
+    formacao[0].innerHTML = '<strong>Graduação:</strong> ' + dados.formacao;
+
+    const areas = dados.atuacao.split(',').map(a => a.trim());
+    document.querySelectorAll('.practice-placeholder span:first-child')
+      .forEach((el, i) => { if (areas[i]) el.textContent = areas[i]; });
+
+    document.querySelectorAll('.contact-card .value')[0].textContent = dados.nome;
+    document.querySelectorAll('.contact-card .value')[1].textContent = dados.oab;
+
+    const whatsapp = document.querySelectorAll('.contact-card .value a')[0];
+    whatsapp.href = 'https://wa.me/' + dados.whatsapp.replace(/\D/g, '');
+    whatsapp.textContent = dados.whatsapp + ' · Fale pelo WhatsApp';
+
+    const email = document.querySelectorAll('.contact-card .value a')[1];
+    email.href = 'mailto:' + dados.email;
+    email.textContent = dados.email;
+  } catch (erro) {
+    console.error('Erro ao carregar conteúdo:', erro);
+  }
+})();
+</script>
 </body>
 </html>
